@@ -329,6 +329,7 @@ Available in flavors [**Cleanroom**](https://www.curseforge.com/minecraft/modpac
 * **Tidy Chunk:** Tidies newly generated chunks by removing scattered item entities
 * **Toast Control:** Enables the control of toasts (pop-up text boxes)
 * **Toggle Cheats Button:** Adds a button to the pause menu to toggle cheats
+* **Totem Inventory Activation:** Allows the Totem of Undying to activating from inside the player's inventory
 * **Trample Control:** Controls how and when farmland is trampled
 * **Uncap FPS:** Removes the hardcoded 30 FPS limit in screens like the main menu
 * **Undead Horses**

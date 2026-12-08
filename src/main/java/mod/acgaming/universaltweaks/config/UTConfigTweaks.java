@@ -1519,6 +1519,10 @@ public class UTConfigTweaks
         @Config.Name("Shield Parry")
         public final ParryCategory PARRY = new ParryCategory();
 
+        @Config.LangKey("cfg.universaltweaks.tweaks.items.inventorytotem")
+        @Config.Name("Totem Inventory Activation")
+        public final TotemInventoryActivationCategory UNDYING_TOTEM = new TotemInventoryActivationCategory();
+
         @Config.LangKey("cfg.universaltweaks.tweaks.items.usefulhoes")
         @Config.Name("Useful Hoes")
         public final UsefulHoesCategory USEFUL_HOES = new UsefulHoesCategory();
@@ -1684,6 +1688,29 @@ public class UTConfigTweaks
             @Config.Name("[3] Infinity Affects All Arrows")
             @Config.Comment("Allows the Infinity Enchantment to apply to all arrows (e.g. Tipped Arrows)")
             public boolean utAllArrowsAreInfinite = false;
+        }
+
+        public static class TotemInventoryActivationCategory
+        {
+            @Config.Name("[1] Inventory Activation Toggle")
+            @Config.Comment("Totem of Undying can activate from the player's inventory")
+            public boolean utInventoryActivationToggle = false;
+
+            @Config.Name("[2] Inventory Activation Type")
+            @Config.Comment
+                ({
+                    "Default: Activation will only occur when the totem is held in mainhand or offhand",
+                    "Hotbar: Activation will occur when totem is in the hotbar slots or offhand",
+                    "Inventory: Activation will occur when the totem is anywhere in the player's inventory"
+                })
+            public ActivationType utActivationType = ActivationType.DEFAULT;
+
+            public enum ActivationType
+            {
+                DEFAULT,
+                HOTBAR,
+                INVENTORY
+            }
         }
 
         public static class ItemEntitiesCategory
