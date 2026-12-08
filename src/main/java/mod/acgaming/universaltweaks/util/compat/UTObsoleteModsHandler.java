@@ -118,6 +118,7 @@ public class UTObsoleteModsHandler
                 put("infwithmend", () -> UTConfigTweaks.ITEMS.INFINITY.utInfinityEnchantmentConflicts);
                 put("insomniac", () -> UTConfigTweaks.ENTITIES.SLEEPING.utDisableSleepingToggle);
                 put("inventoryspam", () -> UTConfigTweaks.MISC.PICKUP_NOTIFICATION.utPickupNotificationToggle);
+                put("inventorytotem", () -> UTConfigTweaks.ITEMS.UNDYING_TOTEM.utInventoryActivationToggle);
                 put("keydescfix", () -> UTConfigTweaks.MISC.utPreventKeybindingEntryOverflow);
                 put("ksyxis", () -> !UTConfigTweaks.WORLD.SPAWN_CHUNKS.utSpawnChunksGenToggle || !UTConfigTweaks.WORLD.SPAWN_CHUNKS.utSpawnChunksLoadingToggle);
                 put("lanserverproperties", () -> UTConfigTweaks.MISC.utLANServerProperties);
