@@ -27,6 +27,19 @@ Available in flavors [**Cleanroom**](https://www.curseforge.com/minecraft/modpac
 
 ![](https://i.imgur.com/1EmHZlb.png)
 
+### **⚙️ GENERAL**
+
+* **Master Switches**
+    * **Bugfixes:** Turns the whole bugfixes module on or off. When off, none of its mixins are loaded and all of its options are ignored. Needs a restart
+    * **Mod Integration:** Turns the whole mod integration module on or off. When off, none of its mixins are loaded and all of its options are ignored. Needs a restart
+    * **Tweaks:** Turns the whole tweaks module on or off. When off, none of its mixins are loaded and all of its options are ignored. Needs a restart
+* **Debug**
+    * **Bypass Incompatibility Warnings:** Skips the screen that lists installed mods made obsolete by Universal Tweaks
+    * **Debug Logging:** Logs extra information from Universal Tweaks' own fixes and tweaks to help find issues with them
+    * **Show Loading Time:** Prints how long the game took to launch to the log
+
+![](https://i.imgur.com/1EmHZlb.png)
+
 ### **🐞 BUGFIXES**
 
 * **Accurate Smooth Lighting:** Improves the accuracy of smooth lighting by checking for suffocation and light opacity
@@ -134,6 +147,7 @@ Available in flavors [**Cleanroom**](https://www.curseforge.com/minecraft/modpac
 * **Auto Jump Replacement:** Replaces auto jump with an increased step height (singleplayer only)
 * **Auto Save Interval:** Configurable interval in ticks between world auto saves
 * **Auto Switch Tools:** Switches the selected hotbar slot to a proper tool if required
+* **Baby Parent Search Interval:** Lets baby animals search for a nearby parent less often to improve performance with many animals
 * **Bed Obstruction Replacement:** Replaces bed obstruction checks with an improved version
 * **Better Burning**
     * Fixes some edge cases where fire damage sources won't cause mobs to drop their cooked items
@@ -158,7 +172,11 @@ Available in flavors [**Cleanroom**](https://www.curseforge.com/minecraft/modpac
 * **Burning Baby Zombies:** Lets baby zombies burn in daylight as in Minecraft 1.13+
 * **Burning Skeletons:** Prevents skeletons burning in daylight
 * **Burning Zombies:** Prevents zombies burning in daylight
+* **Cache Enum Values:** Avoids array allocations in hot loops of entity ticking, redstone wire and pistons to improve performance
+* **Cache Generator Settings:** Reuses the parsed world generator settings instead of parsing them for every decorated chunk to improve world generation performance
+* **Cache Path Node Types:** Caches walking path node types and invalidates them on block changes to improve mob pathfinding performance
 * **Cape Angle Clamp:** Limits player cape rotation to modern behavior at high movement speeds
+* **Cascading Worldgen Stack Traces:** Logs a stack trace with every Forge cascading worldgen warning, showing which generator loaded the extra chunk
 * **Cave Generation:** Sets custom values for the vanilla cave generation
 * **Charged Creeper Spawning:** Sets the chance for creepers to spawn charged
 * **Chat:**
@@ -209,17 +227,23 @@ Available in flavors [**Cleanroom**](https://www.curseforge.com/minecraft/modpac
 * **Easy Breeding:** Enables easy breeding of animals by tossing food on the ground
 * **End Crystal Placement:** Allows placing end crystals on more blocks than obsidian or bedrock below
 * **End Portal Parallax:** Re-implements parallax rendering of the end portal from 1.11 and older
+* **Entity Push Search Interval:** Lets mobs search for nearby entities to push less often while still pushing every tick to improve performance with many mobs
 * **Entity Radius Check**
     * These tweaks are only effective if you have mod(s) that increase `World.MAX_ENTITY_RADIUS`! (Lycanites Mobs, Advanced Rocketry, Immersive Railroading, etc.)
     * Reduces the search size of various AABB functions for specified entity types to improve performance
     * Reduces size of collision checks for most vanilla and specified entity types to improve performance
 * **Explosion Block Drop Chance:** Determines the numerator of the block drop formula on explosions
 * **Falling Block Lifespan:** Determines how long falling blocks remain in ticks until they are dropped under normal circumstances
+* **Fast Block Collisions:** Speeds up block collision checks of moving entities by skipping empty chunk sections to improve performance
+* **Fast Chunk Primer Copy:** Speeds up converting newly generated terrain into chunks to improve world generation performance
 * **Fast Dye Blending:** Replaces color lookup for sheep to check a predefined table rather than querying the recipe registry
+* **Fast Entity Data Access:** Replaces the locked map lookup of synced entity data with a lock-free array lookup to improve performance
+* **Fast Explosion Rays:** Reuses block positions, block states and explosion resistances while an explosion ray stays within the same block to improve performance
 * **Fast Fly Block Breaking:** Allows breaking blocks with normal speed while flying
 * **Fast Ladder Climbing:** Allows customization of up and down speeds when climbing ladders
 * **Fast Leaf Decay:** Makes leaves decay faster when trees are chopped
 * **Fast Prefix Checking:** Optimizes Forge's ID prefix checking and removes prefix warnings impacting load time
+* **Fast Scheduled Tick Hashing:** Spreads hash codes of scheduled block ticks to avoid hash collisions of nearby positions to improve performance
 * **Fast World Loading:** Skips garbage collection to speed up world loading
 * **Faster Advancement Trigger Checking:** Optimizes triggering advancements when obtaining items
 * **Fence Gate Placing:** Allows placing Fence Gates without a supporting block
@@ -311,6 +335,8 @@ Available in flavors [**Cleanroom**](https://www.curseforge.com/minecraft/modpac
 * **Shield Parry:** Allows parrying of projectiles with shields
 * **Skip Credits:** Skips the credits screen after the player goes through the end podium portal
 * **Skip Missing Registry Entries Screen:** Automatically confirms the 'Missing Registry Entries' screen on world load
+* **Skip Entity Collision Search:** Skips searching nearby entities for collision boxes if no solid entity is in the surrounding chunks to improve performance
+* **Skip Idle Navigation Updates:** Only notifies mob navigations that currently follow a path about block changes to improve performance
 * **Sleeping Time:** Determines at which time of day sleeping is allowed in ticks (0 - 24000)
 * **Smart Eat:** Requires the hunger bar to be missing food points equal to or more than the amount restored by the food
 * **Smooth Scrolling:** Adds smooth scrolling to every in-game list
