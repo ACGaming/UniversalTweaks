@@ -3049,6 +3049,15 @@ public class UTConfigTweaks
         public boolean utFastExplosionRaysToggle = true;
 
         @Config.RequiresMcRestart
+        @Config.Name("Fast Hopper Inventory Search")
+        @Config.Comment
+            ({
+                "Skips the search for inventory entities like chest minecarts that hoppers and droppers run every tick when no such entity is in the nearby chunks",
+                "Without this, every entity near a hopper is tested each tick, which adds up next to mob farms"
+            })
+        public boolean utFastHopperInventorySearchToggle = true;
+
+        @Config.RequiresMcRestart
         @Config.Name("Fast Prefix Checking")
         @Config.Comment("Optimizes Forge's ID prefix checking and removes prefix warnings impacting load time")
         public boolean utPrefixCheckToggle = true;

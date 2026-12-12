@@ -240,6 +240,7 @@ Available in flavors [**Cleanroom**](https://www.curseforge.com/minecraft/modpac
 * **Fast Entity Data Access:** Replaces the locked map lookup of synced entity data with a lock-free array lookup to improve performance
 * **Fast Explosion Rays:** Reuses block positions, block states and explosion resistances while an explosion ray stays within the same block to improve performance
 * **Fast Fly Block Breaking:** Allows breaking blocks with normal speed while flying
+* **Fast Hopper Inventory Search:** Skips the search for inventory entities like chest minecarts that hoppers and droppers run every tick when none are nearby to improve performance
 * **Fast Ladder Climbing:** Allows customization of up and down speeds when climbing ladders
 * **Fast Leaf Decay:** Makes leaves decay faster when trees are chopped
 * **Fast Prefix Checking:** Optimizes Forge's ID prefix checking and removes prefix warnings impacting load time
