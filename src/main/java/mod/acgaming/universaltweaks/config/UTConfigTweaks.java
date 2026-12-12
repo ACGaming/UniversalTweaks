@@ -3003,6 +3003,11 @@ public class UTConfigTweaks
         public boolean utFastExplosionRaysToggle = true;
 
         @Config.RequiresMcRestart
+        @Config.Name("Fast Path Following")
+        @Config.Comment("Caches path node types while a mob checks for path shortcuts, so overlapping checks within the same tick are only computed once")
+        public boolean utFastPathFollowingToggle = true;
+
+        @Config.RequiresMcRestart
         @Config.Name("Fast Prefix Checking")
         @Config.Comment("Optimizes Forge's ID prefix checking and removes prefix warnings impacting load time")
         public boolean utPrefixCheckToggle = true;

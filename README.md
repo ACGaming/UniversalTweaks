@@ -223,6 +223,7 @@ Available in flavors [**Cleanroom**](https://www.curseforge.com/minecraft/modpac
 * **Fast Fly Block Breaking:** Allows breaking blocks with normal speed while flying
 * **Fast Ladder Climbing:** Allows customization of up and down speeds when climbing ladders
 * **Fast Leaf Decay:** Makes leaves decay faster when trees are chopped
+* **Fast Path Following:** Caches path node types while a mob checks for path shortcuts to improve performance
 * **Fast Prefix Checking:** Optimizes Forge's ID prefix checking and removes prefix warnings impacting load time
 * **Fast World Loading:** Skips garbage collection to speed up world loading
 * **Faster Advancement Trigger Checking:** Optimizes triggering advancements when obtaining items
