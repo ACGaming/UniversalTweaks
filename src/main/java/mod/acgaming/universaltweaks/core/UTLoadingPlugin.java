@@ -210,7 +210,6 @@ public class UTLoadingPlugin implements IFMLLoadingPlugin, IEarlyMixinLoader
                 put("mixins/tweaks/mixins.performance.explosion.json", c -> UTConfigTweaks.PERFORMANCE.utFastExplosionRaysToggle);
                 put("mixins/tweaks/mixins.performance.navigation.json", c -> UTConfigTweaks.PERFORMANCE.utSkipIdleNavigationUpdatesToggle);
                 put("mixins/tweaks/mixins.performance.pathfinding.json", c -> UTConfigTweaks.PERFORMANCE.utPathfindingChunkCacheFixToggle);
-                put("mixins/tweaks/mixins.performance.pathfollow.json", c -> UTConfigTweaks.PERFORMANCE.utFastPathFollowingToggle);
                 put("mixins/tweaks/mixins.performance.prefixcheck.json", c -> UTConfigTweaks.PERFORMANCE.utPrefixCheckToggle);
                 put("mixins/tweaks/mixins.performance.redstone.json", c -> UTConfigTweaks.PERFORMANCE.utRedstoneLightingToggle);
                 put("mixins/tweaks/mixins.world.cavegen.json", c -> UTConfigTweaks.WORLD.CAVE_GEN.utCaveGenToggle);
