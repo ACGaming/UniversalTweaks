@@ -29,10 +29,10 @@ public abstract class UTChunkPathNodeCacheMixin
     @Final
     public int z;
 
-    @Inject(method = "setBlockState", at = @At("RETURN"))
+    @Inject(method = "setBlockState", at = @At(value = "RETURN", ordinal = 3))
     private void utInvalidateOnSet(BlockPos pos, IBlockState state, CallbackInfoReturnable<IBlockState> cir)
     {
-        if (cir.getReturnValue() != null && this.world != null) ((UTPathNodeCacheHolder) this.world).ut$getPathNodeCache().invalidateAround(pos.getX(), pos.getY(), pos.getZ());
+        if (this.world != null) ((UTPathNodeCacheHolder) this.world).ut$getPathNodeCache().invalidateAround(pos.getX(), pos.getY(), pos.getZ());
     }
 
     @Inject(method = {"onLoad", "onUnload"}, at = @At("HEAD"))

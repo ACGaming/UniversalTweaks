@@ -27,11 +27,6 @@ public class UTConfigGeneral
         @Config.Comment("For those who live life on the edge, may or may not include Jons")
         public boolean utBypassIncompatibilityToggle = false;
 
-        @Config.RequiresMcRestart
-        @Config.Name("Cascading Worldgen Stack Traces")
-        @Config.Comment("Logs a stack trace with every Forge cascading worldgen warning to find the generator that caused it")
-        public boolean utCascadingWorldgenStackTraceToggle = false;
-
         @Config.Name("Debug Logging")
         @Config.Comment("Enables debug logging")
         public boolean utDebugToggle = false;

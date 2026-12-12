@@ -1,11 +1,10 @@
 package mod.acgaming.universaltweaks.tweaks.performance.entitycollisions.mixin;
 
 import net.minecraft.entity.Entity;
-import net.minecraft.util.ClassInheritanceMultiMap;
 import net.minecraft.world.chunk.Chunk;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.sugar.Local;
 import mod.acgaming.universaltweaks.tweaks.performance.entitycollisions.UTEntityCollisionClasses;
 import mod.acgaming.universaltweaks.tweaks.performance.entitycollisions.UTSolidEntityCounter;
 import org.spongepowered.asm.mixin.Mixin;
@@ -33,19 +32,17 @@ public abstract class UTChunkSolidEntityMixin implements UTSolidEntityCounter
         return this.ut$itemPhysicsEntities;
     }
 
-    @WrapOperation(method = "addEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/ClassInheritanceMultiMap;add(Ljava/lang/Object;)Z"))
-    private boolean utCountAddedSolidEntity(ClassInheritanceMultiMap<Entity> entities, Object entity, Operation<Boolean> original)
+    @ModifyExpressionValue(method = "addEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/ClassInheritanceMultiMap;add(Ljava/lang/Object;)Z"))
+    private boolean utCountAddedSolidEntity(boolean added, @Local(argsOnly = true) Entity entity)
     {
-        boolean added = original.call(entities, entity);
-        if (added) this.ut$count((Entity) entity, 1);
+        if (added) this.ut$count(entity, 1);
         return added;
     }
 
-    @WrapOperation(method = "removeEntityAtIndex", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/ClassInheritanceMultiMap;remove(Ljava/lang/Object;)Z"))
-    private boolean utCountRemovedSolidEntity(ClassInheritanceMultiMap<Entity> entities, Object entity, Operation<Boolean> original)
+    @ModifyExpressionValue(method = "removeEntityAtIndex", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/ClassInheritanceMultiMap;remove(Ljava/lang/Object;)Z"))
+    private boolean utCountRemovedSolidEntity(boolean removed, @Local(argsOnly = true) Entity entity)
     {
-        boolean removed = original.call(entities, entity);
-        if (removed) this.ut$count((Entity) entity, -1);
+        if (removed) this.ut$count(entity, -1);
         return removed;
     }
 

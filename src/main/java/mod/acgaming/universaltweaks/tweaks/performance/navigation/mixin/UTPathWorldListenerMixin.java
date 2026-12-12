@@ -17,6 +17,7 @@ import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
 import mod.acgaming.universaltweaks.tweaks.performance.navigation.UTNavigationListener;
 import mod.acgaming.universaltweaks.tweaks.performance.navigation.UTTrackedNavigation;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -67,10 +68,13 @@ public abstract class UTPathWorldListenerMixin implements UTNavigationListener
         }
     }
 
-    @Inject(method = "notifyBlockUpdate", at = @At("HEAD"), cancellable = true)
-    private void utNotifyActiveNavigations(World worldIn, BlockPos pos, IBlockState oldState, IBlockState newState, int flags, CallbackInfo ci)
+    /**
+     * @author 2No2Name, JellySquid
+     * @reason Only checks the navigations that currently have a path instead of every one in the world
+     */
+    @Overwrite
+    public void notifyBlockUpdate(World worldIn, BlockPos pos, IBlockState oldState, IBlockState newState, int flags)
     {
-        ci.cancel();
         if (this.ut$activeNavigations.isEmpty() || !this.didBlockChange(worldIn, pos, oldState, newState)) return;
 
         this.ut$iterating = true;

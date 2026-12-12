@@ -2,7 +2,8 @@ package mod.acgaming.universaltweaks.tweaks.performance.entitycollisions;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityItem;
-import net.minecraftforge.fml.relauncher.FMLLaunchHandler;
+import net.minecraft.util.math.AxisAlignedBB;
+import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 
 import mod.acgaming.universaltweaks.config.UTConfigTweaks;
 
@@ -13,14 +14,16 @@ public class UTEntityCollisionClasses
     // Item entities only get collision boxes from the item entities tweak while its runtime physics toggle is enabled
     public static final int ITEM_PHYSICS = 2;
 
-    private static final boolean DEOBF = FMLLaunchHandler.isDeobfuscatedEnvironment();
+    // Solidity is decided by which class overrides these methods, which an accessor cannot tell, so only their runtime names are needed
+    private static final String COLLISION_BOUNDING_BOX = ObfuscationReflectionHelper.findMethod(Entity.class, "func_70046_E", AxisAlignedBB.class).getName();
+    private static final String COLLISION_BOX = ObfuscationReflectionHelper.findMethod(Entity.class, "func_70114_g", AxisAlignedBB.class, Entity.class).getName();
 
     private static final ClassValue<Integer> SOLID_KIND = new ClassValue<Integer>()
     {
         @Override
         protected Integer computeValue(Class<?> type)
         {
-            return kind(type, DEOBF ? "getCollisionBoundingBox" : "func_70046_E");
+            return kind(type, COLLISION_BOUNDING_BOX);
         }
     };
 
@@ -29,7 +32,7 @@ public class UTEntityCollisionClasses
         @Override
         protected Integer computeValue(Class<?> type)
         {
-            return kind(type, DEOBF ? "getCollisionBox" : "func_70114_g", Entity.class);
+            return kind(type, COLLISION_BOX, Entity.class);
         }
     };
 

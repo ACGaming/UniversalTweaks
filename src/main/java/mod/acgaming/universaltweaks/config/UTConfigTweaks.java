@@ -2004,6 +2004,11 @@ public class UTConfigTweaks
         public boolean utArmorSwap = false;
 
         @Config.RequiresMcRestart
+        @Config.Name("Cascading Worldgen Stack Traces")
+        @Config.Comment("Logs a stack trace with every Forge cascading worldgen warning, showing which generator loaded the extra chunk")
+        public boolean utCascadingWorldgenStackTraceToggle = false;
+
+        @Config.RequiresMcRestart
         @Config.Name("Copy World Seed")
         @Config.Comment
             ({
@@ -2942,7 +2947,7 @@ public class UTConfigTweaks
         @Config.Name("Cache Path Node Types")
         @Config.Comment
             ({
-                "[Experimental] Caches walking path node types per world and invalidates them when nearby blocks change",
+                "Caches walking path node types per world and invalidates them when nearby blocks change",
                 "Only applies to blocks whose path node type logic is fully vanilla, modded blocks are always computed",
                 "May break mods that change blocks without going through Chunk#setBlockState"
             })
@@ -3109,7 +3114,7 @@ public class UTConfigTweaks
         @Config.Name("Skip Entity Collision Search")
         @Config.Comment
             ({
-                "[Experimental] Skips searching nearby entities for collision boxes if no solid entity (boat, minecart, shulker, etc.) is in the surrounding chunks",
+                "Skips searching nearby entities for collision boxes if no solid entity (boat, minecart, shulker, etc.) is in the surrounding chunks",
                 "Solid entities are detected by checking which entity classes override the collision box methods",
                 "May break mods that add solid hitboxes without overriding these methods"
             })

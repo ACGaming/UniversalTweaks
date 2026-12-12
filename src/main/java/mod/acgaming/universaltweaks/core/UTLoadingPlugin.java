@@ -49,11 +49,6 @@ public class UTLoadingPlugin implements IFMLLoadingPlugin, IEarlyMixinLoader
                 put("mixins/mixins.vanilla.mod.accessors.json", c -> true);
             }
 
-            if (UTConfigGeneral.DEBUG.utCascadingWorldgenStackTraceToggle)
-            {
-                put("mixins/tweaks/mixins.misc.cascadingworldgenlog.json", c -> true);
-            }
-
             if (UTConfigGeneral.MASTER_SWITCHES.utMasterSwitchBugfixes)
             {
                 put("mixins/bugfixes/mixins.blocks.anvil.json", c -> UTConfigBugfixes.BLOCKS.utAnvilRepairableCheckToggle);
@@ -186,6 +181,7 @@ public class UTLoadingPlugin implements IFMLLoadingPlugin, IEarlyMixinLoader
                 put("mixins/tweaks/mixins.misc.armorcurve.json", c -> !c.inDev() && UTConfigTweaks.MISC.ARMOR_CURVE.utArmorCurveToggle);
                 put("mixins/tweaks/mixins.misc.armorswap.json", c -> UTConfigTweaks.MISC.utArmorSwap);
                 put("mixins/tweaks/mixins.misc.bannerlayers.json", c -> UTConfigTweaks.MISC.utBannerLayers != 6);
+                put("mixins/tweaks/mixins.misc.cascadingworldgenlog.json", c -> UTConfigTweaks.MISC.utCascadingWorldgenStackTraceToggle);
                 put("mixins/tweaks/mixins.misc.commands.locate.json", c -> UTConfigTweaks.MISC.utLocateTeleportToggle);
                 put("mixins/tweaks/mixins.misc.commands.seed.json", c -> UTConfigTweaks.MISC.utCopyWorldSeedToggle);
                 put("mixins/tweaks/mixins.misc.commands.time.json", c -> UTConfigTweaks.MISC.TIME_COMMAND.utTimeCommandToggle);

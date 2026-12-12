@@ -27,6 +27,19 @@ Available in flavors [**Cleanroom**](https://www.curseforge.com/minecraft/modpac
 
 ![](https://i.imgur.com/1EmHZlb.png)
 
+### **⚙️ GENERAL**
+
+* **Master Switches**
+    * **Bugfixes:** Turns the whole bugfixes module on or off. When off, none of its mixins are loaded and all of its options are ignored. Needs a restart
+    * **Mod Integration:** Turns the whole mod integration module on or off. When off, none of its mixins are loaded and all of its options are ignored. Needs a restart
+    * **Tweaks:** Turns the whole tweaks module on or off. When off, none of its mixins are loaded and all of its options are ignored. Needs a restart
+* **Debug**
+    * **Bypass Incompatibility Warnings:** Skips the screen that lists installed mods made obsolete by Universal Tweaks
+    * **Debug Logging:** Logs extra information from Universal Tweaks' own fixes and tweaks to help find issues with them
+    * **Show Loading Time:** Prints how long the game took to launch to the log
+
+![](https://i.imgur.com/1EmHZlb.png)
+
 ### **🐞 BUGFIXES**
 
 * **Accurate Smooth Lighting:** Improves the accuracy of smooth lighting by checking for suffocation and light opacity
@@ -161,8 +174,9 @@ Available in flavors [**Cleanroom**](https://www.curseforge.com/minecraft/modpac
 * **Burning Zombies:** Prevents zombies burning in daylight
 * **Cache Enum Values:** Avoids array allocations in hot loops of entity ticking, redstone wire and pistons to improve performance
 * **Cache Generator Settings:** Reuses the parsed world generator settings instead of parsing them for every decorated chunk to improve world generation performance
-* **Cache Path Node Types:** Caches walking path node types and invalidates them on block changes to improve mob pathfinding performance (experimental)
+* **Cache Path Node Types:** Caches walking path node types and invalidates them on block changes to improve mob pathfinding performance
 * **Cape Angle Clamp:** Limits player cape rotation to modern behavior at high movement speeds
+* **Cascading Worldgen Stack Traces:** Logs a stack trace with every Forge cascading worldgen warning, showing which generator loaded the extra chunk
 * **Cave Generation:** Sets custom values for the vanilla cave generation
 * **Charged Creeper Spawning:** Sets the chance for creepers to spawn charged
 * **Chat:**
@@ -321,7 +335,7 @@ Available in flavors [**Cleanroom**](https://www.curseforge.com/minecraft/modpac
 * **Shield Parry:** Allows parrying of projectiles with shields
 * **Skip Credits:** Skips the credits screen after the player goes through the end podium portal
 * **Skip Missing Registry Entries Screen:** Automatically confirms the 'Missing Registry Entries' screen on world load
-* **Skip Entity Collision Search:** Skips searching nearby entities for collision boxes if no solid entity is in the surrounding chunks to improve performance (experimental)
+* **Skip Entity Collision Search:** Skips searching nearby entities for collision boxes if no solid entity is in the surrounding chunks to improve performance
 * **Skip Idle Navigation Updates:** Only notifies mob navigations that currently follow a path about block changes to improve performance
 * **Sleeping Time:** Determines at which time of day sleeping is allowed in ticks (0 - 24000)
 * **Smart Eat:** Requires the hunger bar to be missing food points equal to or more than the amount restored by the food
@@ -678,12 +692,3 @@ Available in flavors [**Cleanroom**](https://www.curseforge.com/minecraft/modpac
     * **Cleanup Simulated Kills:** Remove any leftover entities spawned on simulated mob's death
 * **XNet**
     * **Fix Various Controller Crashes:** Patches several ArrayIndexOutOfBoundsExceptions in the controller logic
-
-![](https://i.imgur.com/1EmHZlb.png)
-
-### **🐛 DEBUG**
-
-* **Bypass Incompatibility Warnings:** Skips the warnings about incompatible mods
-* **Cascading Worldgen Stack Traces:** Logs a stack trace with every Forge cascading worldgen warning to find the generator that caused it
-* **Debug Logging:** Enables debug logging
-* **Show Loading Time:** Prints the time the game needed to launch to the log

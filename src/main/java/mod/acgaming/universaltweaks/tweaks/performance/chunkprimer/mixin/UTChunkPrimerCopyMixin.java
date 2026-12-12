@@ -11,6 +11,8 @@ import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
 import mod.acgaming.universaltweaks.tweaks.performance.chunkprimer.UTChunkPrimerData;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -35,29 +37,26 @@ public abstract class UTChunkPrimerCopyMixin
     @Final
     private World world;
 
-    @Unique
-    private boolean ut$primerCopied;
-
     @Inject(method = "<init>(Lnet/minecraft/world/World;Lnet/minecraft/world/chunk/ChunkPrimer;II)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/chunk/Chunk;<init>(Lnet/minecraft/world/World;II)V", shift = At.Shift.AFTER))
-    private void utCopyPrimer(World world, ChunkPrimer primer, int x, int z, CallbackInfo ci)
+    private void utCopyPrimer(World world, ChunkPrimer primer, int x, int z, CallbackInfo ci, @Share("primerCopied") LocalBooleanRef primerCopied)
     {
         Object data = UTChunkPrimerData.getData(primer);
         if (data == null) return;
-        this.ut$primerCopied = true;
+        primerCopied.set(true);
         this.ut$copy(data);
     }
 
     @ModifyConstant(method = "<init>(Lnet/minecraft/world/World;Lnet/minecraft/world/chunk/ChunkPrimer;II)V", constant = @Constant(intValue = 16, ordinal = 0), slice = @Slice(from = @At(value = "INVOKE", target = "Lnet/minecraft/world/chunk/Chunk;<init>(Lnet/minecraft/world/World;II)V")), require = 0)
-    private int utSkipVanillaCopy(int original)
+    private int utSkipVanillaCopy(int original, @Share("primerCopied") LocalBooleanRef primerCopied)
     {
-        return this.ut$primerCopied ? 0 : original;
+        return primerCopied.get() ? 0 : original;
     }
 
     // Fallback in case another mod changed the loop bound, so the copied blocks are not overwritten
     @WrapOperation(method = "<init>(Lnet/minecraft/world/World;Lnet/minecraft/world/chunk/ChunkPrimer;II)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/chunk/ChunkPrimer;getBlockState(III)Lnet/minecraft/block/state/IBlockState;"))
-    private IBlockState utReadPrimer(ChunkPrimer primer, int x, int y, int z, Operation<IBlockState> original)
+    private IBlockState utReadPrimer(ChunkPrimer primer, int x, int y, int z, Operation<IBlockState> original, @Share("primerCopied") LocalBooleanRef primerCopied)
     {
-        return this.ut$primerCopied ? Blocks.AIR.getDefaultState() : original.call(primer, x, y, z);
+        return primerCopied.get() ? Blocks.AIR.getDefaultState() : original.call(primer, x, y, z);
     }
 
     @Unique
