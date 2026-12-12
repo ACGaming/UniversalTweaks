@@ -49,8 +49,8 @@ public abstract class UTChunkSolidEntityMixin implements UTSolidEntityCounter
     @Unique
     private void ut$count(Entity entity, int delta)
     {
-        int kind = UTEntityCollisionClasses.getSolidKind(entity);
-        if (kind == UTEntityCollisionClasses.SOLID) this.ut$solidEntities = Math.max(0, this.ut$solidEntities + delta);
-        else if (kind == UTEntityCollisionClasses.ITEM_PHYSICS) this.ut$itemPhysicsEntities = Math.max(0, this.ut$itemPhysicsEntities + delta);
+        UTEntityCollisionClasses.SolidKind kind = UTEntityCollisionClasses.getSolidKind(entity);
+        if (kind == UTEntityCollisionClasses.SolidKind.SOLID) this.ut$solidEntities = Math.max(0, this.ut$solidEntities + delta);
+        else if (kind == UTEntityCollisionClasses.SolidKind.ITEM_PHYSICS) this.ut$itemPhysicsEntities = Math.max(0, this.ut$itemPhysicsEntities + delta);
     }
 }
