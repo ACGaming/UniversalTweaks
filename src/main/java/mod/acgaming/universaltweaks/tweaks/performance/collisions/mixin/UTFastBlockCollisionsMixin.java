@@ -17,6 +17,8 @@ import net.minecraft.world.WorldType;
 import net.minecraft.world.border.WorldBorder;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
 
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -53,8 +55,15 @@ public abstract class UTFastBlockCollisionsMixin
     private boolean ut$hasVanillaBlockAccess()
     {
         Class<?> worldClass = this.getClass();
-        // Checking isRemote first keeps the client-only WorldClient class from being loaded on dedicated servers
-        return this.isRemote ? worldClass == WorldClient.class : worldClass == WorldServer.class || worldClass == WorldServerMulti.class;
+        return this.isRemote ? ut$isVanillaClientWorld(worldClass) : worldClass == WorldServer.class || worldClass == WorldServerMulti.class;
+    }
+
+    // WorldClient is client-only, so the reference to it must not exist on dedicated servers
+    @SideOnly(Side.CLIENT)
+    @Unique
+    private boolean ut$isVanillaClientWorld(Class<?> worldClass)
+    {
+        return worldClass == WorldClient.class;
     }
 
     @Inject(method = "getCollisionBoxes(Lnet/minecraft/entity/Entity;Lnet/minecraft/util/math/AxisAlignedBB;ZLjava/util/List;)Z", at = @At("HEAD"), cancellable = true)

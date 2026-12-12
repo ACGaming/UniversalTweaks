@@ -5,6 +5,9 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
 
+import com.llamalad7.mixinextras.expression.Definition;
+import com.llamalad7.mixinextras.expression.Expression;
+import com.llamalad7.mixinextras.sugar.Local;
 import mod.acgaming.universaltweaks.tweaks.performance.pathnodecache.UTPathNodeCacheHolder;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -29,7 +32,9 @@ public abstract class UTChunkPathNodeCacheMixin
     @Final
     public int z;
 
-    @Inject(method = "setBlockState", at = @At(value = "RETURN", ordinal = 3))
+    @Definition(id = "oldState", local = @Local(type = IBlockState.class, ordinal = 1))
+    @Expression("return oldState")
+    @Inject(method = "setBlockState", at = @At("MIXINEXTRAS:EXPRESSION"))
     private void utInvalidateOnSet(BlockPos pos, IBlockState state, CallbackInfoReturnable<IBlockState> cir)
     {
         if (this.world != null) ((UTPathNodeCacheHolder) this.world).ut$getPathNodeCache().invalidateAround(pos.getX(), pos.getY(), pos.getZ());

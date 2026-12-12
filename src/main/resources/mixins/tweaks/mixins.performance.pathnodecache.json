@@ -2,6 +2,9 @@
   "package": "mod.acgaming.universaltweaks.tweaks.performance.pathnodecache.mixin",
   "refmap": "universaltweaks.refmap.json",
   "minVersion": "0.8",
+  "mixinextras": {
+    "minVersion": "0.5.0"
+  },
   "compatibilityLevel": "JAVA_8",
   "mixins": ["UTChunkPathNodeCacheMixin", "UTWalkNodeProcessorCacheMixin", "UTWorldPathNodeCacheMixin"]
 }
