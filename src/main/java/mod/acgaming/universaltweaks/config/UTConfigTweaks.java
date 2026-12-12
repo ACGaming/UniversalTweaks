@@ -2915,6 +2915,16 @@ public class UTConfigTweaks
         public int utAutoSaveInterval = 900;
 
         @Config.RequiresMcRestart
+        @Config.Name("Baby Parent Search Interval")
+        @Config.Comment
+            ({
+                "Determines how many AI updates baby animals skip between searches for a nearby parent",
+                "AI updates happen every 3 ticks, 1 is vanilla behavior"
+            })
+        @Config.RangeInt(min = 1, max = 20)
+        public int utBabyParentSearchInterval = 4;
+
+        @Config.RequiresMcRestart
         @Config.Name("Cache Enum Values")
         @Config.Comment
             ({
@@ -2970,6 +2980,17 @@ public class UTConfigTweaks
         @Config.Name("Disable Rain Particles")
         @Config.Comment("Prevents Rain and Snow Particles from rendering when Raining or Thundering")
         public boolean utDisableRainParticles = false;
+
+        @Config.RequiresMcRestart
+        @Config.Name("Entity Push Search Interval")
+        @Config.Comment
+            ({
+                "Determines the interval in ticks between searches for nearby entities to push",
+                "Pushing still happens every tick with the last found entities, newly touching entities are noticed later",
+                "Does not apply to players, 1 is vanilla behavior"
+            })
+        @Config.RangeInt(min = 1, max = 20)
+        public int utEntityPushSearchInterval = 4;
 
         @Config.RequiresMcRestart
         @Config.Name("Faster Background Startup")

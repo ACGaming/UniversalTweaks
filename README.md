@@ -134,6 +134,7 @@ Available in flavors [**Cleanroom**](https://www.curseforge.com/minecraft/modpac
 * **Auto Jump Replacement:** Replaces auto jump with an increased step height (singleplayer only)
 * **Auto Save Interval:** Configurable interval in ticks between world auto saves
 * **Auto Switch Tools:** Switches the selected hotbar slot to a proper tool if required
+* **Baby Parent Search Interval:** Lets baby animals search for a nearby parent less often to improve performance with many animals
 * **Bed Obstruction Replacement:** Replaces bed obstruction checks with an improved version
 * **Better Burning**
     * Fixes some edge cases where fire damage sources won't cause mobs to drop their cooked items
@@ -211,6 +212,7 @@ Available in flavors [**Cleanroom**](https://www.curseforge.com/minecraft/modpac
 * **Easy Breeding:** Enables easy breeding of animals by tossing food on the ground
 * **End Crystal Placement:** Allows placing end crystals on more blocks than obsidian or bedrock below
 * **End Portal Parallax:** Re-implements parallax rendering of the end portal from 1.11 and older
+* **Entity Push Search Interval:** Lets mobs search for nearby entities to push less often while still pushing every tick to improve performance with many mobs
 * **Entity Radius Check**
     * These tweaks are only effective if you have mod(s) that increase `World.MAX_ENTITY_RADIUS`! (Lycanites Mobs, Advanced Rocketry, Immersive Railroading, etc.)
     * Reduces the search size of various AABB functions for specified entity types to improve performance
