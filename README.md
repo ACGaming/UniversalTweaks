@@ -158,6 +158,7 @@ Available in flavors [**Cleanroom**](https://www.curseforge.com/minecraft/modpac
 * **Burning Baby Zombies:** Lets baby zombies burn in daylight as in Minecraft 1.13+
 * **Burning Skeletons:** Prevents skeletons burning in daylight
 * **Burning Zombies:** Prevents zombies burning in daylight
+* **Cache Enum Values:** Avoids array allocations in hot loops of entity ticking, redstone wire and pistons to improve performance
 * **Cape Angle Clamp:** Limits player cape rotation to modern behavior at high movement speeds
 * **Cave Generation:** Sets custom values for the vanilla cave generation
 * **Charged Creeper Spawning:** Sets the chance for creepers to spawn charged
@@ -215,7 +216,10 @@ Available in flavors [**Cleanroom**](https://www.curseforge.com/minecraft/modpac
     * Reduces size of collision checks for most vanilla and specified entity types to improve performance
 * **Explosion Block Drop Chance:** Determines the numerator of the block drop formula on explosions
 * **Falling Block Lifespan:** Determines how long falling blocks remain in ticks until they are dropped under normal circumstances
+* **Fast Block Collisions:** Speeds up block collision checks of moving entities by skipping empty chunk sections to improve performance
 * **Fast Dye Blending:** Replaces color lookup for sheep to check a predefined table rather than querying the recipe registry
+* **Fast Entity Data Access:** Replaces the locked map lookup of synced entity data with a lock-free array lookup to improve performance
+* **Fast Explosion Rays:** Reuses block positions, block states and explosion resistances while an explosion ray stays within the same block to improve performance
 * **Fast Fly Block Breaking:** Allows breaking blocks with normal speed while flying
 * **Fast Ladder Climbing:** Allows customization of up and down speeds when climbing ladders
 * **Fast Leaf Decay:** Makes leaves decay faster when trees are chopped
@@ -311,6 +315,7 @@ Available in flavors [**Cleanroom**](https://www.curseforge.com/minecraft/modpac
 * **Shield Parry:** Allows parrying of projectiles with shields
 * **Skip Credits:** Skips the credits screen after the player goes through the end podium portal
 * **Skip Missing Registry Entries Screen:** Automatically confirms the 'Missing Registry Entries' screen on world load
+* **Skip Idle Navigation Updates:** Only notifies mob navigations that currently follow a path about block changes to improve performance
 * **Sleeping Time:** Determines at which time of day sleeping is allowed in ticks (0 - 24000)
 * **Smart Eat:** Requires the hunger bar to be missing food points equal to or more than the amount restored by the food
 * **Smooth Scrolling:** Adds smooth scrolling to every in-game list

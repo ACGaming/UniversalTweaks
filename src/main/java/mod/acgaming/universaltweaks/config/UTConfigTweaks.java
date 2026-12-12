@@ -2915,6 +2915,15 @@ public class UTConfigTweaks
         public int utAutoSaveInterval = 900;
 
         @Config.RequiresMcRestart
+        @Config.Name("Cache Enum Values")
+        @Config.Comment
+            ({
+                "Avoids array allocations in hot loops of entity ticking, redstone wire and pistons by reusing cached enum arrays",
+                "Based on Lithium's enum values optimization"
+            })
+        public boolean utCacheEnumValuesToggle = true;
+
+        @Config.RequiresMcRestart
         @Config.Name("Check Animated Models")
         @Config.Comment("Improves model load times by checking if an animated model exists before trying to load it")
         public boolean utCheckAnimatedModelsToggle = true;
@@ -2962,9 +2971,36 @@ public class UTConfigTweaks
         public boolean utFasterBackgroundStartupToggle = false;
 
         @Config.RequiresMcRestart
+        @Config.Name("Fast Block Collisions")
+        @Config.Comment
+            ({
+                "Speeds up block collision checks of moving entities by looking up chunks once per column and skipping empty chunk sections",
+                "Based on Lithium's block collision optimization"
+            })
+        public boolean utFastBlockCollisionsToggle = true;
+
+        @Config.RequiresMcRestart
         @Config.Name("Fast Dye Blending")
         @Config.Comment("Replaces color lookup for sheep to check a predefined table rather than querying the recipe registry")
         public boolean utDyeBlendingToggle = true;
+
+        @Config.RequiresMcRestart
+        @Config.Name("Fast Entity Data Access")
+        @Config.Comment
+            ({
+                "Replaces the locked map lookup of synced entity data (health, flags, etc.) with a lock-free array lookup",
+                "Based on Lithium's data tracker optimization"
+            })
+        public boolean utFastEntityDataToggle = true;
+
+        @Config.RequiresMcRestart
+        @Config.Name("Fast Explosion Rays")
+        @Config.Comment
+            ({
+                "Reuses block positions, block states and explosion resistances while an explosion ray stays within the same block",
+                "Based on Lithium's explosion optimization"
+            })
+        public boolean utFastExplosionRaysToggle = true;
 
         @Config.RequiresMcRestart
         @Config.Name("Fast Prefix Checking")
@@ -3012,6 +3048,16 @@ public class UTConfigTweaks
         @Config.Name("No Redstone Lighting")
         @Config.Comment("Disables lighting of active redstone, repeaters, and comparators to improve performance")
         public boolean utRedstoneLightingToggle = false;
+
+        @Config.RequiresMcRestart
+        @Config.Name("Skip Idle Navigation Updates")
+        @Config.Comment
+            ({
+                "Only notifies mob navigations that currently follow a path about block changes instead of all navigations in the world",
+                "Skips the collision box comparison on block changes entirely if no mob is following a path",
+                "Based on Lithium's inactive navigations optimization"
+            })
+        public boolean utSkipIdleNavigationUpdatesToggle = true;
 
         @Config.RequiresMcRestart
         @Config.Name("Texture Atlas Size")

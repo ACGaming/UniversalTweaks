@@ -200,10 +200,15 @@ public class UTLoadingPlugin implements IFMLLoadingPlugin, IEarlyMixinLoader
                 put("mixins/tweaks/mixins.performance.advancements.logging.json", c -> UTConfigTweaks.PERFORMANCE.utAdvancementCheckToggle);
                 put("mixins/tweaks/mixins.performance.advancements.triggers.json", c -> UTConfigTweaks.PERFORMANCE.ADVANCEMENT_TRIGGERS.utFasterAdvancementTriggersToggle);
                 put("mixins/tweaks/mixins.performance.autosave.json", c -> UTConfigTweaks.PERFORMANCE.utAutoSaveInterval != 900);
+                put("mixins/tweaks/mixins.performance.collisions.json", c -> UTConfigTweaks.PERFORMANCE.utFastBlockCollisionsToggle && !c.isModPresent("cubicchunks"));
                 put("mixins/tweaks/mixins.performance.craftingcache.json", c -> UTConfigTweaks.PERFORMANCE.utCraftingCacheToggle);
                 put("mixins/tweaks/mixins.performance.dyeblending.json", c -> UTConfigTweaks.PERFORMANCE.utDyeBlendingToggle);
+                put("mixins/tweaks/mixins.performance.entitydata.json", c -> UTConfigTweaks.PERFORMANCE.utFastEntityDataToggle);
                 put("mixins/tweaks/mixins.performance.entityradiuscheck.lesscollisions.json", c -> UTConfigTweaks.PERFORMANCE.ENTITY_RADIUS_CHECK.utEntityRadiusCheckCategoryToggle && UTConfigTweaks.PERFORMANCE.ENTITY_RADIUS_CHECK.utLessCollisionsToggle);
                 put("mixins/tweaks/mixins.performance.entityradiuscheck.reducesearchsize.json", c -> UTConfigTweaks.PERFORMANCE.ENTITY_RADIUS_CHECK.utEntityRadiusCheckCategoryToggle && UTConfigTweaks.PERFORMANCE.ENTITY_RADIUS_CHECK.utReduceSearchSizeToggle);
+                put("mixins/tweaks/mixins.performance.enumvalues.json", c -> UTConfigTweaks.PERFORMANCE.utCacheEnumValuesToggle);
+                put("mixins/tweaks/mixins.performance.explosion.json", c -> UTConfigTweaks.PERFORMANCE.utFastExplosionRaysToggle);
+                put("mixins/tweaks/mixins.performance.navigation.json", c -> UTConfigTweaks.PERFORMANCE.utSkipIdleNavigationUpdatesToggle);
                 put("mixins/tweaks/mixins.performance.pathfinding.json", c -> UTConfigTweaks.PERFORMANCE.utPathfindingChunkCacheFixToggle);
                 put("mixins/tweaks/mixins.performance.prefixcheck.json", c -> UTConfigTweaks.PERFORMANCE.utPrefixCheckToggle);
                 put("mixins/tweaks/mixins.performance.redstone.json", c -> UTConfigTweaks.PERFORMANCE.utRedstoneLightingToggle);
