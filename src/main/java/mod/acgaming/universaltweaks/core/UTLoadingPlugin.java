@@ -200,6 +200,7 @@ public class UTLoadingPlugin implements IFMLLoadingPlugin, IEarlyMixinLoader
                 put("mixins/tweaks/mixins.performance.advancements.logging.json", c -> UTConfigTweaks.PERFORMANCE.utAdvancementCheckToggle);
                 put("mixins/tweaks/mixins.performance.advancements.triggers.json", c -> UTConfigTweaks.PERFORMANCE.ADVANCEMENT_TRIGGERS.utFasterAdvancementTriggersToggle);
                 put("mixins/tweaks/mixins.performance.autosave.json", c -> UTConfigTweaks.PERFORMANCE.utAutoSaveInterval != 900);
+                put("mixins/tweaks/mixins.performance.chunkprimer.json", c -> UTConfigTweaks.PERFORMANCE.utFastChunkPrimerCopyToggle && !c.isModPresent("cubicchunks"));
                 put("mixins/tweaks/mixins.performance.collisions.json", c -> UTConfigTweaks.PERFORMANCE.utFastBlockCollisionsToggle && !c.isModPresent("cubicchunks"));
                 put("mixins/tweaks/mixins.performance.craftingcache.json", c -> UTConfigTweaks.PERFORMANCE.utCraftingCacheToggle);
                 put("mixins/tweaks/mixins.performance.dyeblending.json", c -> UTConfigTweaks.PERFORMANCE.utDyeBlendingToggle);
@@ -211,11 +212,13 @@ public class UTLoadingPlugin implements IFMLLoadingPlugin, IEarlyMixinLoader
                 put("mixins/tweaks/mixins.performance.enumvalues.json", c -> UTConfigTweaks.PERFORMANCE.utCacheEnumValuesToggle);
                 put("mixins/tweaks/mixins.performance.explosion.json", c -> UTConfigTweaks.PERFORMANCE.utFastExplosionRaysToggle);
                 put("mixins/tweaks/mixins.performance.followparent.json", c -> UTConfigTweaks.PERFORMANCE.utBabyParentSearchInterval > 1);
+                put("mixins/tweaks/mixins.performance.generatorsettings.json", c -> UTConfigTweaks.PERFORMANCE.utCacheGeneratorSettingsToggle);
                 put("mixins/tweaks/mixins.performance.navigation.json", c -> UTConfigTweaks.PERFORMANCE.utSkipIdleNavigationUpdatesToggle);
                 put("mixins/tweaks/mixins.performance.pathfinding.json", c -> UTConfigTweaks.PERFORMANCE.utPathfindingChunkCacheFixToggle);
                 put("mixins/tweaks/mixins.performance.pathnodecache.json", c -> UTConfigTweaks.PERFORMANCE.utCachePathNodeTypesToggle);
                 put("mixins/tweaks/mixins.performance.prefixcheck.json", c -> UTConfigTweaks.PERFORMANCE.utPrefixCheckToggle);
                 put("mixins/tweaks/mixins.performance.redstone.json", c -> UTConfigTweaks.PERFORMANCE.utRedstoneLightingToggle);
+                put("mixins/tweaks/mixins.performance.tickhash.json", c -> UTConfigTweaks.PERFORMANCE.utFastScheduledTickHashingToggle);
                 put("mixins/tweaks/mixins.world.cavegen.json", c -> UTConfigTweaks.WORLD.CAVE_GEN.utCaveGenToggle);
                 put("mixins/tweaks/mixins.world.chunks.gen.json", c -> UTConfigTweaks.WORLD.CHUNK_GEN_LIMIT.utChunkGenLimitToggle);
                 put("mixins/tweaks/mixins.world.chunks.spawn.json", c -> !UTConfigTweaks.WORLD.SPAWN_CHUNKS.utSpawnChunksGenToggle || !UTConfigTweaks.WORLD.SPAWN_CHUNKS.utSpawnChunksLoadingToggle);

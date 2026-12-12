@@ -2934,6 +2934,11 @@ public class UTConfigTweaks
         public boolean utCacheEnumValuesToggle = true;
 
         @Config.RequiresMcRestart
+        @Config.Name("Cache Generator Settings")
+        @Config.Comment("Reuses the parsed world generator settings instead of parsing them again for every decorated chunk")
+        public boolean utCacheGeneratorSettingsToggle = true;
+
+        @Config.RequiresMcRestart
         @Config.Name("Cache Path Node Types")
         @Config.Comment
             ({
@@ -3011,6 +3016,11 @@ public class UTConfigTweaks
         public boolean utFastBlockCollisionsToggle = true;
 
         @Config.RequiresMcRestart
+        @Config.Name("Fast Chunk Primer Copy")
+        @Config.Comment("Speeds up converting newly generated terrain into chunks by skipping air and repeated block lookups")
+        public boolean utFastChunkPrimerCopyToggle = true;
+
+        @Config.RequiresMcRestart
         @Config.Name("Fast Dye Blending")
         @Config.Comment("Replaces color lookup for sheep to check a predefined table rather than querying the recipe registry")
         public boolean utDyeBlendingToggle = true;
@@ -3037,6 +3047,11 @@ public class UTConfigTweaks
         @Config.Name("Fast Prefix Checking")
         @Config.Comment("Optimizes Forge's ID prefix checking and removes prefix warnings impacting load time")
         public boolean utPrefixCheckToggle = true;
+
+        @Config.RequiresMcRestart
+        @Config.Name("Fast Scheduled Tick Hashing")
+        @Config.Comment("Spreads hash codes of scheduled block ticks to avoid collisions of nearby positions in hash sets")
+        public boolean utFastScheduledTickHashingToggle = true;
 
         @Config.RequiresMcRestart
         @Config.Name("Fast World Loading")

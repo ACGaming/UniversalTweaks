@@ -160,6 +160,7 @@ Available in flavors [**Cleanroom**](https://www.curseforge.com/minecraft/modpac
 * **Burning Skeletons:** Prevents skeletons burning in daylight
 * **Burning Zombies:** Prevents zombies burning in daylight
 * **Cache Enum Values:** Avoids array allocations in hot loops of entity ticking, redstone wire and pistons to improve performance
+* **Cache Generator Settings:** Reuses the parsed world generator settings instead of parsing them for every decorated chunk to improve world generation performance
 * **Cache Path Node Types:** Caches walking path node types and invalidates them on block changes to improve mob pathfinding performance (experimental)
 * **Cape Angle Clamp:** Limits player cape rotation to modern behavior at high movement speeds
 * **Cave Generation:** Sets custom values for the vanilla cave generation
@@ -220,6 +221,7 @@ Available in flavors [**Cleanroom**](https://www.curseforge.com/minecraft/modpac
 * **Explosion Block Drop Chance:** Determines the numerator of the block drop formula on explosions
 * **Falling Block Lifespan:** Determines how long falling blocks remain in ticks until they are dropped under normal circumstances
 * **Fast Block Collisions:** Speeds up block collision checks of moving entities by skipping empty chunk sections to improve performance
+* **Fast Chunk Primer Copy:** Speeds up converting newly generated terrain into chunks to improve world generation performance
 * **Fast Dye Blending:** Replaces color lookup for sheep to check a predefined table rather than querying the recipe registry
 * **Fast Entity Data Access:** Replaces the locked map lookup of synced entity data with a lock-free array lookup to improve performance
 * **Fast Explosion Rays:** Reuses block positions, block states and explosion resistances while an explosion ray stays within the same block to improve performance
@@ -227,6 +229,7 @@ Available in flavors [**Cleanroom**](https://www.curseforge.com/minecraft/modpac
 * **Fast Ladder Climbing:** Allows customization of up and down speeds when climbing ladders
 * **Fast Leaf Decay:** Makes leaves decay faster when trees are chopped
 * **Fast Prefix Checking:** Optimizes Forge's ID prefix checking and removes prefix warnings impacting load time
+* **Fast Scheduled Tick Hashing:** Spreads hash codes of scheduled block ticks to avoid hash collisions of nearby positions to improve performance
 * **Fast World Loading:** Skips garbage collection to speed up world loading
 * **Faster Advancement Trigger Checking:** Optimizes triggering advancements when obtaining items
 * **Fence Gate Placing:** Allows placing Fence Gates without a supporting block
