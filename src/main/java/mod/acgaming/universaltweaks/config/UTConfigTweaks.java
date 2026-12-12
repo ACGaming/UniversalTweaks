@@ -3060,6 +3060,16 @@ public class UTConfigTweaks
         public boolean utSkipIdleNavigationUpdatesToggle = true;
 
         @Config.RequiresMcRestart
+        @Config.Name("Skip Entity Collision Search")
+        @Config.Comment
+            ({
+                "[Experimental] Skips searching nearby entities for collision boxes if no solid entity (boat, minecart, shulker, etc.) is in the surrounding chunks",
+                "Solid entities are detected by checking which entity classes override the collision box methods",
+                "May break mods that add solid hitboxes without overriding these methods"
+            })
+        public boolean utSkipEntityCollisionSearchToggle = false;
+
+        @Config.RequiresMcRestart
         @Config.Name("Texture Atlas Size")
         @Config.Comment
             ({

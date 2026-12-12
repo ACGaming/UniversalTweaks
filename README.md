@@ -315,6 +315,7 @@ Available in flavors [**Cleanroom**](https://www.curseforge.com/minecraft/modpac
 * **Shield Parry:** Allows parrying of projectiles with shields
 * **Skip Credits:** Skips the credits screen after the player goes through the end podium portal
 * **Skip Missing Registry Entries Screen:** Automatically confirms the 'Missing Registry Entries' screen on world load
+* **Skip Entity Collision Search:** Skips searching nearby entities for collision boxes if no solid entity is in the surrounding chunks to improve performance (experimental)
 * **Skip Idle Navigation Updates:** Only notifies mob navigations that currently follow a path about block changes to improve performance
 * **Sleeping Time:** Determines at which time of day sleeping is allowed in ticks (0 - 24000)
 * **Smart Eat:** Requires the hunger bar to be missing food points equal to or more than the amount restored by the food

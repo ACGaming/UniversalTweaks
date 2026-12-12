@@ -203,6 +203,7 @@ public class UTLoadingPlugin implements IFMLLoadingPlugin, IEarlyMixinLoader
                 put("mixins/tweaks/mixins.performance.collisions.json", c -> UTConfigTweaks.PERFORMANCE.utFastBlockCollisionsToggle && !c.isModPresent("cubicchunks"));
                 put("mixins/tweaks/mixins.performance.craftingcache.json", c -> UTConfigTweaks.PERFORMANCE.utCraftingCacheToggle);
                 put("mixins/tweaks/mixins.performance.dyeblending.json", c -> UTConfigTweaks.PERFORMANCE.utDyeBlendingToggle);
+                put("mixins/tweaks/mixins.performance.entitycollisions.json", c -> UTConfigTweaks.PERFORMANCE.utSkipEntityCollisionSearchToggle);
                 put("mixins/tweaks/mixins.performance.entitydata.json", c -> UTConfigTweaks.PERFORMANCE.utFastEntityDataToggle);
                 put("mixins/tweaks/mixins.performance.entityradiuscheck.lesscollisions.json", c -> UTConfigTweaks.PERFORMANCE.ENTITY_RADIUS_CHECK.utEntityRadiusCheckCategoryToggle && UTConfigTweaks.PERFORMANCE.ENTITY_RADIUS_CHECK.utLessCollisionsToggle);
                 put("mixins/tweaks/mixins.performance.entityradiuscheck.reducesearchsize.json", c -> UTConfigTweaks.PERFORMANCE.ENTITY_RADIUS_CHECK.utEntityRadiusCheckCategoryToggle && UTConfigTweaks.PERFORMANCE.ENTITY_RADIUS_CHECK.utReduceSearchSizeToggle);
