@@ -1,50 +1,66 @@
 package mod.acgaming.universaltweaks.tweaks.performance.entitycollisions;
 
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.item.EntityItem;
 import net.minecraftforge.fml.relauncher.FMLLaunchHandler;
+
+import mod.acgaming.universaltweaks.config.UTConfigTweaks;
 
 public class UTEntityCollisionClasses
 {
+    public static final int NONE = 0;
+    public static final int SOLID = 1;
+    // Item entities only get collision boxes from the item entities tweak while its runtime physics toggle is enabled
+    public static final int ITEM_PHYSICS = 2;
+
     private static final boolean DEOBF = FMLLaunchHandler.isDeobfuscatedEnvironment();
 
-    private static final ClassValue<Boolean> HAS_SOLID_BOX = new ClassValue<Boolean>()
+    private static final ClassValue<Integer> SOLID_KIND = new ClassValue<Integer>()
     {
         @Override
-        protected Boolean computeValue(Class<?> type)
+        protected Integer computeValue(Class<?> type)
         {
-            return overrides(type, DEOBF ? "getCollisionBoundingBox" : "func_70046_E");
+            return kind(type, DEOBF ? "getCollisionBoundingBox" : "func_70046_E");
         }
     };
 
-    private static final ClassValue<Boolean> PUSHES_ENTITIES = new ClassValue<Boolean>()
+    private static final ClassValue<Integer> PUSHING_KIND = new ClassValue<Integer>()
     {
         @Override
-        protected Boolean computeValue(Class<?> type)
+        protected Integer computeValue(Class<?> type)
         {
-            return overrides(type, DEOBF ? "getCollisionBox" : "func_70114_g", Entity.class);
+            return kind(type, DEOBF ? "getCollisionBox" : "func_70114_g", Entity.class);
         }
     };
 
-    public static boolean hasSolidBox(Entity entity)
+    public static int getSolidKind(Entity entity)
     {
-        return HAS_SOLID_BOX.get(entity.getClass());
+        return SOLID_KIND.get(entity.getClass());
     }
 
     public static boolean pushesEntities(Entity entity)
     {
-        return PUSHES_ENTITIES.get(entity.getClass());
+        int kind = PUSHING_KIND.get(entity.getClass());
+        return kind == SOLID || kind == ITEM_PHYSICS && isItemPhysicsEnabled();
     }
 
-    // Unresolvable classes count as overriding so they always take the vanilla path
-    private static boolean overrides(Class<?> type, String name, Class<?>... parameters)
+    public static boolean isItemPhysicsEnabled()
+    {
+        return UTConfigTweaks.ITEMS.ITEM_ENTITIES.utItemEntitiesToggle && UTConfigTweaks.ITEMS.ITEM_ENTITIES.utIEPhysicsToggle;
+    }
+
+    // Unresolvable classes count as solid so they always take the vanilla path
+    private static int kind(Class<?> type, String name, Class<?>... parameters)
     {
         try
         {
-            return type.getMethod(name, parameters).getDeclaringClass() != Entity.class;
+            Class<?> declaring = type.getMethod(name, parameters).getDeclaringClass();
+            if (declaring == Entity.class) return NONE;
+            return declaring == EntityItem.class ? ITEM_PHYSICS : SOLID;
         }
         catch (Throwable throwable)
         {
-            return true;
+            return SOLID;
         }
     }
 }

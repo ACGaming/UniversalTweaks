@@ -18,17 +18,26 @@ public abstract class UTChunkSolidEntityMixin implements UTSolidEntityCounter
     @Unique
     private int ut$solidEntities;
 
+    @Unique
+    private int ut$itemPhysicsEntities;
+
     @Override
     public int ut$getSolidEntityCount()
     {
         return this.ut$solidEntities;
     }
 
+    @Override
+    public int ut$getItemPhysicsEntityCount()
+    {
+        return this.ut$itemPhysicsEntities;
+    }
+
     @WrapOperation(method = "addEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/ClassInheritanceMultiMap;add(Ljava/lang/Object;)Z"))
     private boolean utCountAddedSolidEntity(ClassInheritanceMultiMap<Entity> entities, Object entity, Operation<Boolean> original)
     {
         boolean added = original.call(entities, entity);
-        if (added && UTEntityCollisionClasses.hasSolidBox((Entity) entity)) this.ut$solidEntities++;
+        if (added) this.ut$count((Entity) entity, 1);
         return added;
     }
 
@@ -36,7 +45,15 @@ public abstract class UTChunkSolidEntityMixin implements UTSolidEntityCounter
     private boolean utCountRemovedSolidEntity(ClassInheritanceMultiMap<Entity> entities, Object entity, Operation<Boolean> original)
     {
         boolean removed = original.call(entities, entity);
-        if (removed && UTEntityCollisionClasses.hasSolidBox((Entity) entity) && this.ut$solidEntities > 0) this.ut$solidEntities--;
+        if (removed) this.ut$count((Entity) entity, -1);
         return removed;
+    }
+
+    @Unique
+    private void ut$count(Entity entity, int delta)
+    {
+        int kind = UTEntityCollisionClasses.getSolidKind(entity);
+        if (kind == UTEntityCollisionClasses.SOLID) this.ut$solidEntities = Math.max(0, this.ut$solidEntities + delta);
+        else if (kind == UTEntityCollisionClasses.ITEM_PHYSICS) this.ut$itemPhysicsEntities = Math.max(0, this.ut$itemPhysicsEntities + delta);
     }
 }

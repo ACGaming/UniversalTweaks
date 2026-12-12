@@ -41,13 +41,16 @@ public abstract class UTWorldEntityCollisionMixin
         int minZ = MathHelper.floor((bb.minZ - World.MAX_ENTITY_RADIUS) / 16.0D);
         int maxZ = MathHelper.floor((bb.maxZ + World.MAX_ENTITY_RADIUS) / 16.0D);
         IChunkProvider provider = this.getChunkProvider();
+        boolean itemPhysics = UTEntityCollisionClasses.isItemPhysicsEnabled();
 
         for (int x = minX; x <= maxX; ++x)
         {
             for (int z = minZ; z <= maxZ; ++z)
             {
                 Chunk chunk = provider.getLoadedChunk(x, z);
-                if (chunk != null && ((UTSolidEntityCounter) chunk).ut$getSolidEntityCount() > 0) return true;
+                if (chunk == null) continue;
+                UTSolidEntityCounter counter = (UTSolidEntityCounter) chunk;
+                if (counter.ut$getSolidEntityCount() > 0 || itemPhysics && counter.ut$getItemPhysicsEntityCount() > 0) return true;
             }
         }
         return false;
