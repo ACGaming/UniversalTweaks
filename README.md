@@ -678,3 +678,12 @@ Available in flavors [**Cleanroom**](https://www.curseforge.com/minecraft/modpac
     * **Cleanup Simulated Kills:** Remove any leftover entities spawned on simulated mob's death
 * **XNet**
     * **Fix Various Controller Crashes:** Patches several ArrayIndexOutOfBoundsExceptions in the controller logic
+
+![](https://i.imgur.com/1EmHZlb.png)
+
+### **🐛 DEBUG**
+
+* **Bypass Incompatibility Warnings:** Skips the warnings about incompatible mods
+* **Cascading Worldgen Stack Traces:** Logs a stack trace with every Forge cascading worldgen warning to find the generator that caused it
+* **Debug Logging:** Enables debug logging
+* **Show Loading Time:** Prints the time the game needed to launch to the log

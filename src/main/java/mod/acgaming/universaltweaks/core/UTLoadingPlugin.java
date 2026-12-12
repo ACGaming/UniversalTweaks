@@ -49,6 +49,11 @@ public class UTLoadingPlugin implements IFMLLoadingPlugin, IEarlyMixinLoader
                 put("mixins/mixins.vanilla.mod.accessors.json", c -> true);
             }
 
+            if (UTConfigGeneral.DEBUG.utCascadingWorldgenStackTraceToggle)
+            {
+                put("mixins/tweaks/mixins.misc.cascadingworldgenlog.json", c -> true);
+            }
+
             if (UTConfigGeneral.MASTER_SWITCHES.utMasterSwitchBugfixes)
             {
                 put("mixins/bugfixes/mixins.blocks.anvil.json", c -> UTConfigBugfixes.BLOCKS.utAnvilRepairableCheckToggle);
