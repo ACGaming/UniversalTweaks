@@ -37,7 +37,7 @@ public abstract class UTChunkPrimerCopyMixin
     private IBlockState utCopyPrimer(ChunkPrimer primer, int x, int y, int z, Operation<IBlockState> original)
     {
         if (this.ut$primerCopied) return Blocks.AIR.getDefaultState();
-        char[] data = UTChunkPrimerData.getData(primer);
+        Object data = UTChunkPrimerData.getData(primer);
         if (data == null) return original.call(primer, x, y, z);
         this.ut$primerCopied = true;
         this.ut$copy(data);
@@ -45,10 +45,12 @@ public abstract class UTChunkPrimerCopyMixin
     }
 
     @Unique
-    private void ut$copy(char[] data)
+    private void ut$copy(Object data)
     {
+        char[] chars = data instanceof char[] ? (char[]) data : null;
+        int[] ints = data instanceof int[] ? (int[]) data : null;
         boolean skyLight = this.world.provider.hasSkyLight();
-        char lastId = 0;
+        int lastId = 0;
         IBlockState lastState = null;
 
         for (int x = 0; x < 16; ++x)
@@ -58,7 +60,7 @@ public abstract class UTChunkPrimerCopyMixin
                 int column = x << 12 | z << 8;
                 for (int y = 0; y < 256; ++y)
                 {
-                    char id = data[column | y];
+                    int id = chars != null ? chars[column | y] : ints[column | y];
                     if (id == 0) continue;
                     if (id != lastId || lastState == null)
                     {
