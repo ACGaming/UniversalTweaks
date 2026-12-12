@@ -159,6 +159,7 @@ Available in flavors [**Cleanroom**](https://www.curseforge.com/minecraft/modpac
 * **Burning Skeletons:** Prevents skeletons burning in daylight
 * **Burning Zombies:** Prevents zombies burning in daylight
 * **Cache Enum Values:** Avoids array allocations in hot loops of entity ticking, redstone wire and pistons to improve performance
+* **Cache Path Node Types:** Caches walking path node types and invalidates them on block changes to improve mob pathfinding performance (experimental)
 * **Cape Angle Clamp:** Limits player cape rotation to modern behavior at high movement speeds
 * **Cave Generation:** Sets custom values for the vanilla cave generation
 * **Charged Creeper Spawning:** Sets the chance for creepers to spawn charged

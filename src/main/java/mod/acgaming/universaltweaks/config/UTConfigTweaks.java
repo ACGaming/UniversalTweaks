@@ -2924,6 +2924,16 @@ public class UTConfigTweaks
         public boolean utCacheEnumValuesToggle = true;
 
         @Config.RequiresMcRestart
+        @Config.Name("Cache Path Node Types")
+        @Config.Comment
+            ({
+                "[Experimental] Caches walking path node types per world and invalidates them when nearby blocks change",
+                "Only applies to blocks whose path node type logic is fully vanilla, modded blocks are always computed",
+                "May break mods that change blocks without going through Chunk#setBlockState"
+            })
+        public boolean utCachePathNodeTypesToggle = false;
+
+        @Config.RequiresMcRestart
         @Config.Name("Check Animated Models")
         @Config.Comment("Improves model load times by checking if an animated model exists before trying to load it")
         public boolean utCheckAnimatedModelsToggle = true;
