@@ -14,28 +14,21 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class UTBiomeDecoratorSettingsMixin
 {
     @Unique
-    private static volatile ParsedSettings ut$lastSettings;
+    private static String ut$lastJson;
+
+    @Unique
+    private static ChunkGeneratorSettings.Factory ut$lastFactory;
 
     @WrapOperation(method = "decorate", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/gen/ChunkGeneratorSettings$Factory;jsonToFactory(Ljava/lang/String;)Lnet/minecraft/world/gen/ChunkGeneratorSettings$Factory;"))
     private ChunkGeneratorSettings.Factory utCacheFactory(String json, Operation<ChunkGeneratorSettings.Factory> original)
     {
-        ParsedSettings last = ut$lastSettings;
-        if (last != null && last.json.equals(json)) return last.factory;
-        ChunkGeneratorSettings.Factory factory = original.call(json);
-        ut$lastSettings = new ParsedSettings(json, factory);
-        return factory;
-    }
-
-    @Unique
-    private static final class ParsedSettings
-    {
-        private final String json;
-        private final ChunkGeneratorSettings.Factory factory;
-
-        private ParsedSettings(String json, ChunkGeneratorSettings.Factory factory)
+        synchronized (BiomeDecorator.class)
         {
-            this.json = json;
-            this.factory = factory;
+            if (ut$lastFactory != null && json.equals(ut$lastJson)) return ut$lastFactory;
+            ChunkGeneratorSettings.Factory factory = original.call(json);
+            ut$lastJson = json;
+            ut$lastFactory = factory;
+            return factory;
         }
     }
 }
