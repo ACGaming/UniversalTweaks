@@ -1,13 +1,14 @@
 package mod.acgaming.universaltweaks.tweaks.performance.chunkprimer.mixin;
 
-import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
+import net.minecraft.util.ObjectIntIdentityMap;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.ChunkPrimer;
 import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
+import net.minecraftforge.registries.GameData;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -65,6 +66,7 @@ public abstract class UTChunkPrimerCopyMixin
         char[] chars = data instanceof char[] ? (char[]) data : null;
         int[] ints = data instanceof int[] ? (int[]) data : null;
         boolean skyLight = this.world.provider.hasSkyLight();
+        ObjectIntIdentityMap<IBlockState> stateIds = GameData.getBlockStateIDMap();
         int lastId = 0;
         IBlockState lastState = null;
 
@@ -80,7 +82,7 @@ public abstract class UTChunkPrimerCopyMixin
                     if (id != lastId || lastState == null)
                     {
                         lastId = id;
-                        lastState = Block.BLOCK_STATE_IDS.getByValue(id);
+                        lastState = stateIds.getByValue(id);
                         if (lastState != null && lastState.getMaterial() == Material.AIR) lastState = null;
                     }
                     if (lastState == null) continue;

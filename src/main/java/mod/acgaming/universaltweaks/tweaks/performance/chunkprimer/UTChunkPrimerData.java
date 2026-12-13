@@ -7,10 +7,10 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import javax.annotation.Nullable;
 
-import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.chunk.ChunkPrimer;
+import net.minecraftforge.registries.GameData;
 
 import mod.acgaming.universaltweaks.UniversalTweaks;
 
@@ -54,7 +54,7 @@ public class UTChunkPrimerData
             primer.setBlockState(1, 2, 3, state);
             if (primer.getBlockState(1, 2, 3) != state) return null;
             int index = 1 << 12 | 3 << 8 | 2;
-            int id = Block.BLOCK_STATE_IDS.get(state);
+            int id = GameData.getBlockStateIDMap().get(state);
 
             for (Field field : ChunkPrimer.class.getDeclaredFields())
             {
