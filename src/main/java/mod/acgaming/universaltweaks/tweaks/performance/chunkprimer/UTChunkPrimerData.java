@@ -16,20 +16,18 @@ import mod.acgaming.universaltweaks.UniversalTweaks;
 
 public class UTChunkPrimerData
 {
-    private static volatile boolean resolved;
+    // Resolved when the class first loads, which only happens once chunk generation starts and all blocks are registered
     @Nullable
-    private static volatile MethodHandle dataGetter;
+    private static final MethodHandle DATA_GETTER = resolve();
 
     @Nullable
     public static Object getData(ChunkPrimer primer)
     {
         if (primer.getClass() != ChunkPrimer.class) return null;
-        if (!resolved) resolve();
-        MethodHandle getter = dataGetter;
-        if (getter == null) return null;
+        if (DATA_GETTER == null) return null;
         try
         {
-            return (Object) getter.invokeExact(primer);
+            return (Object) DATA_GETTER.invokeExact(primer);
         }
         catch (Throwable throwable)
         {
@@ -38,12 +36,12 @@ public class UTChunkPrimerData
     }
 
     // Mods like REID keep the vanilla char[] but store block states in their own int[], so find the array that actually receives writes
-    private static synchronized void resolve()
+    @Nullable
+    private static MethodHandle resolve()
     {
-        if (resolved) return;
-        dataGetter = findDataGetter();
-        resolved = true;
-        if (dataGetter == null) UniversalTweaks.LOGGER.warn("Fast Chunk Primer Copy disabled: unsupported chunk primer storage");
+        MethodHandle getter = findDataGetter();
+        if (getter == null) UniversalTweaks.LOGGER.warn("Fast Chunk Primer Copy disabled: unsupported chunk primer storage");
+        return getter;
     }
 
     @Nullable
