@@ -21,3 +21,5 @@ build
 eclipse
 logs
 run
+
+.vscode/
