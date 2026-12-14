@@ -551,6 +551,8 @@ Available in flavors [**Cleanroom**](https://www.curseforge.com/minecraft/modpac
     * **Ingredient Matching:** Changes item matching code to CraftTweaker's ingredient matching system, fixes item NBT issues
 * **Jurassic Reborn**
     * **Geneticist Villager House Generation:** Toggles the generation of geneticist houses in villages
+* **Key Binding Patch**
+    * **Active Key Priority:** Prevents key bindings from activating if another higher-priority key binding is active
 * **Mekanism**
     * **Duplication Fixes:** Fixes various duplication exploits
     * **Fluid Tank Extraction:** Fixes a logic error allowing extracting fluids from fluid tanks regardless of requested fluid
