@@ -21,4 +21,26 @@ public abstract class UTForgeHooksMixin
     {
         return !UTConfigTweaks.PERFORMANCE.utAdvancementCheckToggle;
     }
+
+    // Cleanroom logs parsing errors with parameters
+    @WrapWithCondition(
+        method = "lambda$loadAdvancements$0",
+        at = @At(value = "INVOKE", target = "Lorg/apache/logging/log4j/Logger;error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V"),
+        remap = false
+    )
+    private static boolean utLogParameterizedParsingErrorsIfAllowed(Logger instance, String s, Object name, Object throwable)
+    {
+        return !UTConfigTweaks.PERFORMANCE.utAdvancementCheckToggle;
+    }
+
+    // Cleanroom logs reading errors with parameters
+    @WrapWithCondition(
+        method = "lambda$loadAdvancements$0",
+        at = @At(value = "INVOKE", target = "Lorg/apache/logging/log4j/Logger;error(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V"),
+        remap = false
+    )
+    private static boolean utLogParameterizedReadingErrorsIfAllowed(Logger instance, String s, Object name, Object path, Object throwable)
+    {
+        return !UTConfigTweaks.PERFORMANCE.utAdvancementCheckToggle;
+    }
 }
