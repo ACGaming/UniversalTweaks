@@ -251,6 +251,10 @@ public class UTConfigMods
     @Config.Name("Jurassic Reborn")
     public static final JurassicRebornCategory JURASSIC_REBORN = new JurassicRebornCategory();
 
+    @Config.LangKey("cfg.universaltweaks.modintegration.keybindingpatch")
+    @Config.Name("Key Binding Patch")
+    public static final KeyBindingPatchCategory KEY_BINDING_PATCH = new KeyBindingPatchCategory();
+
     @Config.LangKey("cfg.universaltweaks.modintegration.mekanism")
     @Config.Name("Mekanism")
     public static final MekanismCategory MEKANISM = new MekanismCategory();
@@ -1310,6 +1314,14 @@ public class UTConfigMods
         @Config.Name("Geneticist Villager House Generation")
         @Config.Comment("Generates the geneticist house in villages")
         public boolean utGeneticistHouseGenToggle = true;
+    }
+
+    public static class KeyBindingPatchCategory
+    {
+        @Config.RequiresMcRestart
+        @Config.Name("Active Key Priority")
+        @Config.Comment("Prevents a keybind from showing as active if a higher-priority keybind is active")
+        public boolean utActiveKeyPriority = true;
     }
 
     public static class MekanismCategory

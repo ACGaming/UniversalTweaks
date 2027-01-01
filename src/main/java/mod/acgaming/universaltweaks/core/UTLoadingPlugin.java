@@ -15,6 +15,7 @@ import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin;
 import mod.acgaming.universaltweaks.Tags;
 import mod.acgaming.universaltweaks.config.UTConfigBugfixes;
 import mod.acgaming.universaltweaks.config.UTConfigGeneral;
+import mod.acgaming.universaltweaks.config.UTConfigMods;
 import mod.acgaming.universaltweaks.config.UTConfigTweaks;
 import mod.acgaming.universaltweaks.util.UTReflectionUtil;
 import zone.rong.mixinbooter.Context;
@@ -250,6 +251,10 @@ public class UTLoadingPlugin implements IFMLLoadingPlugin, IEarlyMixinLoader
                 put("mixins/bugfixes/mixins.world.culling.frustum.json", c -> UTConfigBugfixes.WORLD.utFrustumCullingToggle && !c.isModPresent("celeritas"));
                 put("mixins/bugfixes/mixins.world.culling.occlusion.json", c -> UTConfigBugfixes.WORLD.utOcclusionCullingThreshold != 256);
                 put("mixins/bugfixes/mixins.world.difficultyconsistency.json", c -> UTConfigBugfixes.WORLD.utDifficultyConsistencyToggle);
+            }
+            if (UTConfigGeneral.MASTER_SWITCHES.utMasterSwitchModIntegration)
+            {
+                put("mixins/mods/mixins.keybindingpatch.json", c -> c.isModPresent("key_binding_patch") && UTConfigMods.KEY_BINDING_PATCH.utActiveKeyPriority);
             }
             if (UTConfigGeneral.MASTER_SWITCHES.utMasterSwitchTweaks)
             {
