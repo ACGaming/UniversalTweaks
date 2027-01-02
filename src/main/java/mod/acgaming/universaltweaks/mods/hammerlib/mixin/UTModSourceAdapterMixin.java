@@ -1,7 +1,7 @@
 package mod.acgaming.universaltweaks.mods.hammerlib.mixin;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 import com.zeitheron.hammercore.utils.java.io.win32.ModSourceAdapter;
 import org.spongepowered.asm.mixin.Final;
@@ -19,7 +19,7 @@ public abstract class UTModSourceAdapterMixin
     @Mutable
     @Shadow
     @Final
-    public static List<ModSourceAdapter.IllegalSite> ILLEGAL_SITES;
+    public static CompletableFuture<List<ModSourceAdapter.IllegalSite>> ILLEGAL_SITES;
 
     /**
      * @author WaitingIdly
@@ -29,7 +29,7 @@ public abstract class UTModSourceAdapterMixin
     @Inject(method = "<clinit>", at = @At("HEAD"), cancellable = true)
     private static void utSkipURLCheck(CallbackInfo ci)
     {
-        ILLEGAL_SITES = new ArrayList<>();
+        ILLEGAL_SITES = new CompletableFuture<>();
         ci.cancel();
     }
 }
