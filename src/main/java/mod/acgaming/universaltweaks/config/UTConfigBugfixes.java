@@ -285,6 +285,11 @@ public class UTConfigBugfixes
         public boolean utMinecartAIToggle = true;
 
         @Config.RequiresMcRestart
+        @Config.Name("Minecart Sound Burst")
+        @Config.Comment("Fixes loud bursts of minecart sounds when loading worlds or entering minecarts (MC-37557, MC-68687)")
+        public boolean utMinecartSoundBurstToggle = true;
+
+        @Config.RequiresMcRestart
         @Config.Name("Mining Fatigue III")
         @Config.Comment("Fixes the mining speed multiplier for Mining Fatigue III (MC-279819, fixed in Minecraft 26.3)")
         public boolean utMiningFatigueIIIToggle = false;
